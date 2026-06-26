@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>บันทึกการฝึกงาน — นาย ฐปณวัฒน์ แตกช่อ</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&family=Chakra+Petch:wght@400;600;700&family=Orbitron:wght@400;700;900&family=Itim&display=swap" rel="stylesheet"/>
+  
+  <style>
+    :root {
+      /* ปรับเปลี่ยนเป็นสีทองพรีเมียมเมทัลลิก (Premium Metallic Gold) */
+      --primary-color: #D4AF37; 
+      --primary-glow: rgba(212, 175, 55, 0.35); 
+      --secondary-glow: rgba(212, 175, 55, 0.5); 
+      --purple-gradient: #cc44ff;
+      --dark-bg: #111111;
+      --dark-secondary: #1a1a1a;
+      --surface-card: rgba(255, 255, 255, 0.03);
+      --border-line: rgba(212, 175, 55, 0.15);
+      --text-main: #ffffff;
+      --text-muted: #cccccc;
+    }
+    
+    html { scroll-behavior: smooth; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', 'Chakra Petch', 'Itim', sans-serif;
+      background-color: var(--dark-bg);
+      color: var(--text-main);
+      overflow-x: hidden;
+      
+    }
+    #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+
+        
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+
+    /* SEARCH */
+    
+    
+    
+    
+    
+    
+
+    /* MARQUEE */
+    .glow-marquee-transparent {
+      position: relative; z-index: 1; width: 100%; overflow: hidden; white-space: nowrap;
+      background: rgba(255, 255, 255, 0.02);
+      border-top: 1px solid var(--border-line); border-bottom: 1px solid var(--border-line);
+      padding: 14px 0; margin-bottom: 40px;
+    }
+    .glow-marquee-transparent span {
+      display: inline-block; padding-left: 100%;
+      animation: marquee-glow 30s linear infinite;
+      font-size: 1.2rem; color: var(--primary-color); text-shadow: 0 0 10px var(--primary-glow);
+    }
+    @keyframes marquee-glow { 0%{transform:translate3d(0,0,0)} 100%{transform:translate3d(-100%,0,0)} }
+
+    /* HERO */
+    .hero-section { position: relative; z-index: 1; text-align: center; padding: 20px 20px 26px; }
+    .hero-badge {
+      display: inline-block; padding: 5px 18px; border: 1px solid var(--primary-color);
+      border-radius: 100px; font-size: 12px; color: var(--primary-color);
+      letter-spacing: 2px; margin-bottom: 14px; background: rgba(212, 175, 55, 0.06);
+    }
+    .hero-title {
+      font-family: 'Orbitron', sans-serif; font-weight: 900;
+      font-size: clamp(1.8rem, 5vw, 3.2rem); letter-spacing: 4px;
+      color: var(--text-main); text-shadow: 0 0 20px var(--primary-glow); margin-bottom: 10px;
+    }
+    .hero-sub { font-size: 18px; color: var(--text-muted); }
+
+    /* STATS */
+    .stats-row {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 16px; margin-bottom: 40px;
+    }
+    .stat-card {
+      background: var(--surface-card); border: 1px solid var(--border-line);
+      border-radius: 16px; padding: 20px; text-align: center; transition: all 0.3s;
+    }
+    .stat-card:hover { border-color: var(--primary-color); background: rgba(212, 175, 55, 0.06); transform: translateY(-3px); }
+    .stat-number { font-family: 'Orbitron', sans-serif; font-size: 2.1rem; font-weight: 700; color: var(--primary-color); text-shadow: 0 0 12px var(--primary-glow); }
+    .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    /* PROGRESS */
+    .progress-section { position: relative; z-index: 1; margin: 20px 0 35px; }
+    .progress-label { font-family: 'Chakra Petch', sans-serif; font-size: 14px; color: var(--text-muted); margin-bottom: 8px; }
+    .progress { height: 10px; background: rgba(255, 255, 255, 0.05); border-radius: 100px; border: 1px solid var(--border-line); }
+    .progress-bar { background: linear-gradient(90deg, var(--primary-color), #b89326); border-radius: 100px; box-shadow: 0 0 10px var(--primary-glow); transition: width 0.5s ease; }
+
+    /* FILTER */
+    .filter-bar { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; align-items: center; }
+    .filter-label { font-family: 'Chakra Petch', sans-serif; font-size: 14px; color: var(--text-muted); font-weight: bold; }
+    .filter-btn {
+      font-size: 13px; padding: 5px 16px;
+      border-radius: 100px; border: 1px solid var(--border-line);
+      background: transparent; color: var(--text-muted); cursor: pointer; transition: all 0.2s;
+    }
+    .filter-btn:hover, .filter-btn.active {
+      border-color: var(--primary-color); color: #111; font-weight: bold;
+      background: var(--primary-color); box-shadow: 0 0 12px var(--primary-glow);
+    }
+
+    /* WEEK GRID */
+    .week-grid {
+      position: relative; z-index: 1;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 22px; margin-bottom: 50px;
+    }
+    .week-card {
+      background: var(--surface-card); border: 1px solid var(--border-line);
+      border-radius: 20px; overflow: hidden; transition: all 0.35s ease;
+      display: flex; flex-direction: column;
+    }
+    .week-card:hover {
+      border-color: var(--primary-color); background: rgba(212, 175, 55, 0.02);
+      transform: translateY(-6px); box-shadow: 0 12px 40px rgba(212, 175, 55, 0.08);
+    }
+
+    /* CARD PHOTO */
+    .week-photo-wrap {
+      width: 100%; height: 180px; overflow: hidden; position: relative;
+      background: rgba(212, 175, 55, 0.01); border-bottom: 1px solid var(--border-line); cursor: pointer;
+    }
+    .week-photo-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .week-card:hover .week-photo-wrap img { transform: scale(1.06); }
+    .week-photo-placeholder {
+      width: 100%; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+      color: var(--text-muted); font-size: 13px;
+    }
+    .week-photo-placeholder .ph-icon {
+      width: 44px; height: 44px; border-radius: 50%; border: 2px dashed var(--border-line);
+      display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--primary-color); opacity: 0.6;
+    }
+    .photo-count-badge {
+      position: absolute; bottom: 8px; right: 10px; background: rgba(0,0,0,0.8); border: 1px solid var(--border-line);
+      color: var(--primary-color); font-family: 'Chakra Petch', sans-serif; font-size: 11px; padding: 3px 9px; border-radius: 100px;
+    }
+    
+    .week-card-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 12px; border-bottom: 1px solid var(--border-line); }
+    .week-number { font-family: 'Orbitron', sans-serif; font-size: 1rem; font-weight: 700; color: var(--primary-color); text-shadow: 0 0 8px var(--primary-glow); }
+    .week-date-range { font-size: 12px; color: var(--text-muted); }
+    .week-status-badge { font-family: 'Chakra Petch', sans-serif; font-size: 11px; padding: 4px 11px; border-radius: 100px; font-weight: 600; letter-spacing: 1px; }
+    .badge-done { background: rgba(0, 255, 130, 0.12); border: 1px solid rgba(0, 255, 130, 0.3); color: #00ff82; }
+    .badge-inprogress { background: rgba(255, 152, 0, 0.12); border: 1px solid rgba(255, 152, 0, 0.3); color: #ff9800; }
+    .badge-upcoming { background: rgba(255, 255, 255, 0.05); border: 1px solid var(--border-line); color: var(--text-muted); }
+
+    .week-card-body { padding: 14px 18px; flex: 1; }
+    .week-topic-title { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 15px; color: var(--text-main); margin-bottom: 7px; }
+    .week-desc { font-size: 13px; color: var(--text-muted); line-height: 1.7; margin-bottom: 10px; }
+    .week-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .week-tag { font-family: 'Chakra Petch', sans-serif; font-size: 10px; padding: 3px 9px; border-radius: 100px; border: 1px solid var(--border-line); color: var(--text-muted); background: rgba(255, 255, 255, 0.02); }
+
+    .week-card-footer { padding: 11px 18px; border-top: 1px solid var(--border-line); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .week-hours { font-family: 'Orbitron', sans-serif; font-size: 12px; color: var(--primary-color); font-weight: bold; }
+    .week-footer-btns { display: flex; gap: 7px; }
+    .week-expand-btn {
+      font-size: 12px; color: var(--primary-color); background: transparent; border: 1px solid var(--primary-color); border-radius: 100px;
+      padding: 4px 12px; cursor: pointer; transition: all 0.2s;
+    }
+    .week-expand-btn:hover { background: var(--primary-color); color: #111; font-weight: bold; box-shadow: 0 0 10px var(--primary-glow); }
+    .week-upload-btn {
+      font-size: 12px; color: var(--text-muted); background: transparent; border: 1px solid var(--border-line); border-radius: 100px;
+      padding: 4px 12px; cursor: pointer; transition: all 0.2s;
+    }
+    .week-upload-btn:hover { border-color: var(--purple-gradient); color: var(--purple-gradient); }
+
+    /* MODAL */
+    .modal-content { background: rgba(20, 20, 20, 0.98) !important; border: 1px solid var(--primary-color) !important; border-radius: 20px !important; box-shadow: 0 0 40px var(--primary-glow); }
+    .modal-header { border-bottom: 1px solid var(--border-line) !important; padding: 18px 22px; }
+    .modal-title { font-family: 'Chakra Petch', sans-serif; font-weight: 700; color: var(--primary-color); text-shadow: 0 0 8px var(--primary-glow); }
+    .modal-body { padding: 22px; font-size: 14px; color: var(--text-muted); line-height: 1.9; }
+    .modal-body h6 { font-family: 'Chakra Petch', sans-serif; font-weight: 700; font-size: 13px; color: var(--primary-color); letter-spacing: 1px; margin-top: 14px; margin-bottom: 7px; text-transform: uppercase; }
+    .modal-footer { border-top: 1px solid var(--border-line) !important; }
+    .btn-close-modal { background: linear-gradient(135deg, var(--primary-color), #b89326); border: none; border-radius: 100px; font-size: 14px; padding: 7px 22px; color: #111; font-weight: bold; transition: all 0.2s; }
+    .btn-close-modal:hover { box-shadow: 0 0 12px var(--primary-glow); }
+
+    .detail-table { width: 100%; }
+    .detail-table tr td { padding: 6px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.06); font-size: 13px; }
+    .detail-table tr td:first-child { color: var(--text-muted); width: 120px; font-family: 'Chakra Petch', sans-serif; font-size: 12px; }
+    .detail-table tr td:last-child { color: var(--text-main); }
+
+    .activity-list { list-style: none; padding: 0; margin: 0; }
+    .activity-list li { padding: 7px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.06); font-size: 13px; color: var(--text-muted); display: flex; align-items: flex-start; gap: 9px; }
+    .activity-list li::before { content: '▶'; color: var(--primary-color); font-size: 9px; margin-top: 4px; flex-shrink: 0; }
+
+    /* MODAL PHOTO GALLERY */
+    .modal-gallery { display: flex; flex-direction: column; gap: 12px; }
+    .modal-gallery-main { position: relative; width: 100%; height: 280px; border-radius: 12px; overflow: hidden; border: 1px solid var(--border-line); background: rgba(212, 175, 55, 0.01); }
+    .modal-gallery-main img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .modal-gallery-thumbs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .modal-thumb { width: 64px; height: 64px; border-radius: 8px; overflow: hidden; cursor: pointer; border: 2px solid var(--border-line); transition: all 0.2s; flex-shrink: 0; }
+    .modal-thumb.active { border-color: var(--primary-color); box-shadow: 0 0 8px var(--primary-glow); }
+    .modal-thumb img { width: 100%; height: 100%; object-fit: cover; }
+    .modal-thumb-add {
+      width: 64px; height: 64px; border-radius: 8px; cursor: pointer; border: 2px dashed var(--border-line); display: flex; align-items: center;
+      justify-content: center; font-size: 22px; color: var(--text-muted); transition: all 0.2s; background: rgba(255, 255, 255, 0.02); flex-shrink: 0;
+    }
+    .modal-thumb-add:hover { border-color: var(--primary-color); color: var(--primary-color); }
+    .modal-no-photos { text-align: center; padding: 30px; color: var(--text-muted); font-size: 13px; }
+    .modal-no-photos .big-icon { font-size: 40px; margin-bottom: 8px; opacity: 0.4; }
+
+    .photo-delete-btn {
+      position: absolute; top: 8px; right: 8px; background: rgba(200, 0, 0, 0.75); border: none; color: #fff;
+      width: 26px; height: 26px; border-radius: 50%; font-size: 14px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: all 0.2s; z-index: 2;
+    }
+    .photo-delete-btn:hover { background: #ff2222; }
+
+    /* FOOTER */
+    footer { position: relative; z-index: 1; border-top: 1px solid var(--border-line); background: #0f0f0f; padding: 22px; text-align: center; }
+    footer p { font-size: 13px; color: var(--text-muted); margin: 0; }
+    hr { border-top: 1px solid var(--border-line); }
+
+    @media (max-width: 991px) {
+      
+    }
+    @media (max-width: 576px) {
+      .week-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  
+    /* ===== HERO SECTION ===== */
+    
+
+    
+
+    
+
+    
+
+    
+
+    
+    
+
+    
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+      /* ===== NAVBAR (เหมือน index.html เป๊ะ) ===== */
+    .navbar {
+      position: fixed;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%) translateZ(0);
+      width: 90%;
+      max-width: 1200px;
+      background: rgba(25, 25, 25, 0.6) !important;
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      padding: 12px 35px;
+      z-index: 1000;
+      transition: all 0.3s ease;
+      will-change: transform;
+    }
+
+    .navbar-brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      margin-right: 12px;
+      border: 2px solid #ffd700;
+      box-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+
+    .navbar-brand {
+      font-weight: 700;
+      font-size: 18px;
+      color: #ffffff !important;
+      text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    }
+
+    .nav-link {
+      font-size: 15px;
+      font-weight: 500;
+      color: #cccccc !important;
+      padding: 6px 16px !important;
+      border-radius: 100px;
+      border: 1px solid transparent !important;
+      transition: all 0.3s ease;
+      text-shadow: none !important;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .nav-link:hover,
+    .nav-item.active .nav-link,
+    .show > .nav-link {
+      color: #ffcc80 !important;
+      background: rgba(255, 255, 255, 0.05) !important;
+      border: 1px solid transparent !important;
+      text-shadow: none !important;
+    }
+
+    .dropdown-menu {
+      background: rgba(20, 20, 20, 0.95) !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+    }
+
+    .dropdown-item {
+      color: #cccccc !important;
+      font-size: 14px;
+      font-family: 'Poppins', sans-serif;
+      transition: all 0.2s;
+      background: transparent !important;
+    }
+
+    .dropdown-item:hover,
+    .dropdown-item:focus {
+      background: rgba(255, 152, 0, 0.15) !important;
+      color: #ff9800 !important;
+    }
+
+    .time-container-navbar {
+      display: flex;
+      align-items: center;
+      padding: 4px 14px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 100px;
+      background-color: rgba(255, 255, 255, 0.03);
+      margin-left: 10px;
+      margin-right: 10px;
+    }
+
+    .time-label-navbar {
+      color: #cccccc;
+      font-size: 13px;
+      margin-right: 6px;
+      white-space: nowrap;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    .auto-time-input-navbar {
+      background-color: transparent;
+      border: none;
+      color: #ffd700;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: 'Orbitron', sans-serif;
+      outline: none;
+      width: 90px;
+      text-align: center;
+      text-shadow: 0 0 8px rgba(255, 215, 0, 0.4);
+    }
+
+    .theme-switcher-box {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding: 4px 8px;
+      border-left: 1px solid rgba(255, 255, 255, 0.08);
+      margin-left: 10px;
+    }
+
+    .theme-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: all 0.2s;
+    }
+
+    .theme-dot.active {
+      border-color: #fff;
+      box-shadow: 0 0 8px #fff;
+    }
+
+    @media (max-width: 991px) {
+      .navbar {
+        top: 15px;
+        border-radius: 25px;
+        padding: 10px 20px;
+      }
+    }
+    /* ===== HERO SECTION ===== */
+    .hero {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: #000;
+    }
+
+    .bg-video {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      pointer-events: none;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      backface-visibility: hidden;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.4);
+      z-index: 2;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 3;
+      text-align: center;
+      width: 100%;
+      padding: 0 20px;
+    }
+
+    .main-title {
+      font-size: 5.5rem;
+      font-weight: 700;
+      letter-spacing: 8px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      color: #fff;
+      text-shadow: 2px 2px 15px rgba(0,0,0,0.6);
+      font-family: 'Orbitron', 'Chakra Petch', sans-serif;
+    }
+
+    .discover-text {
+      display: inline-block;
+      color: #fff;
+      text-decoration: none !important;
+      font-size: 1rem;
+      letter-spacing: 3px;
+      margin-top: 40px;
+      margin-bottom: 10px;
+      transition: color 0.3s;
+    }
+    .discover-text:hover { color: #ffcc80; }
+
+    .scroll-arrow {
+      font-size: 1.8rem;
+      display: block;
+      color: #fff;
+      animation: bounce 2s infinite;
+    }
+
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+      40% { transform: translateY(-10px); }
+      60% { transform: translateY(-5px); }
+    }
+
+    @media (max-width: 991px) {
+      .main-title { font-size: 3.5rem; letter-spacing: 4px; }
+    }
+  </style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container-fluid px-0"> 
+    <a class="navbar-brand d-flex align-items-center" href="#home"> 
+      <img src="648978251_18000213842913384_3285978611057139538_n.jpg" alt="logo">
+      <span>นาย ฐปณวัฒน์ แตกช่อ</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"> 
+      <span class="navbar-toggler-icon"></span> 
+    </button>
+    
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto align-items-center">
+        
+        <li class="nav-item active">
+          <a class="nav-link" href="index.html">หน้าแรก</a>
+        </li>
+
+        <li class="nav-item dropdown"> 
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink1" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            ข้อมูลทั่วไป
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink1">
+            <a class="dropdown-item" href="/d:\ฐปณวัฒน์\โค้คเว็บ--นายฐปณวัฒน์\thapanawat_portfolio.html">ประวัติส่วนตัวอย่างละเอียด</a>
+            <a class="dropdown-item" href="/d:\ฐปณวัฒน์\โค้คเว็บ--นายฐปณวัฒน์\education.html">ข้อมูลกลุ่มเรียนและการศึกษา</a>
+            <a class="dropdown-item" href="/d:\ฐปณวัฒน์\โค้คเว็บ--นายฐปณวัฒน์\project.html">ผลงาน / เทคโนโลยี</a>
+          </div>
+        </li>
+        
+        <li class="nav-item dropdown"> 
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink2" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            ฝึกงานสถานประกอบการ
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink2">
+            <a class="dropdown-item" href="d:\ฐปณวัฒน์\โค้คเว็บ--นายฐปณวัฒน์\Weekly_work_schedule.html">ตารางงานประจำสัปดาห์</a>
+          </div>
+        </li>
+
+        <li class="nav-item dropdown"> 
+          <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownMenuLink3" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+            ช่องทางการติดต่อ
+          </a>
+          <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink3">
+            <a class="dropdown-item" href="https://www.facebook.com/share/1CSVcjwknF/?mibextid=wwXIfr" target="_blank">Facebook ส่วนตัว</a>
+            <a class="dropdown-item" href="https://www.instagram.com/ggmkill/" target="_blank">Instagram ส่วนตัว</a>
+            <a class="dropdown-item" href="https://line.me/ti/p/j0sgHxgYvT" target="_blank">Line (ฐปณวัฒน์ แตกช่อ)</a>
+            <a class="dropdown-item" href="mailto:vivoais7197@gmail.com" target="_blank">Gmail</a>
+            <a class="dropdown-item" href="tel:0949311551" target="_blank">เบอร์โทรปัจจุบัน</a>
+          </div>
+        </li>
+        
+        <li class="nav-item">
+          <div class="time-container-navbar">
+            <span class="time-label-navbar">🕒 TH</span>
+            <input type="text" id="thailand-time" class="auto-time-input-navbar" readonly>
+          </div>
+        </li>
+      </ul>
+
+      <div class="theme-switcher-box mr-3">
+        <div class="theme-dot active" style="background: #ffd700;" onclick="switchTheme('#ffd700', 'rgba(255,215,0,0.4)', '#ffaa00', this)"></div>
+      </div>
+     
+    </div>
+  </div>
+</nav>
+
+<section class="hero" id="home">
+    <div class="overlay"></div>
+    <video autoplay loop muted playsinline class="bg-video">
+        <source src="d:\ฐปณวัฒน์\โค้คเว็บ--นายฐปณวัฒน์\231596_large.mp4" type="video/mp4">
+    </video>
+    <div class="hero-content">
+        <h1 class="main-title">Internship</h1>
+        <a href="#week-grid" class="discover-text">DISCOVER MORE</a>
+        <i class="bi bi-chevron-down scroll-arrow"></i>
+    </div>
+</section>
+
+<div id="week-grid-top"></div>
+<div class="glow-marquee-transparent">
+  <span>📋 บันทึกการฝึกงาน ณ สถานประกอบการ · สัปดาห์ที่ 1–18 · นาย ฐปณวัฒน์ แตกช่อ · IT Support · Web Development · System Administration 🚀</span>
+</div>
+
+<div class="container" style="position:relative;z-index:1;">
+  <div class="hero-section">
+    <div class="hero-badge">INTERNSHIP LOG · 2026</div>
+    <h1 class="hero-title">บันทึกการฝึกงาน</h1>
+    <p class="hero-sub">ฝึกประสบการณ์วิชาชีพ สัปดาห์ที่ 1 – 18</p>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card"><div class="stat-number">18</div><div class="stat-label">สัปดาห์ทั้งหมด</div></div>
+    <div class="stat-card"><div class="stat-number" id="done-count">0</div><div class="stat-label">เสร็จสมบูรณ์</div></div>
+    <div class="stat-card"><div class="stat-number">720</div><div class="stat-label">ชั่วโมงรวม</div></div>
+    <div class="stat-card"><div class="stat-number" id="photo-total">0</div><div class="stat-label">รูปภาพทั้งหมด</div></div>
+  </div>
+
+  <div class="progress-section">
+    <div class="progress-label d-flex justify-content-between">
+      <span>ความคืบหน้าการฝึกงาน</span>
+      <span id="progress-pct" style="color:var(--primary-color);font-family:'Orbitron',sans-serif;">0%</span>
+    </div>
+    <div class="progress">
+      <div class="progress-bar" id="main-progress" role="progressbar" style="width:0%"></div>
+    </div>
+  </div>
+
+  <hr>
+
+  <div class="filter-bar">
+    <span class="filter-label">กรอง :</span>
+    <button class="filter-btn active" onclick="filterWeeks('all',this)">ทั้งหมด</button>
+    <button class="filter-btn" onclick="filterWeeks('done',this)">✅ เสร็จแล้ว</button>
+    <button class="filter-btn" onclick="filterWeeks('inprogress',this)">🔵 กำลังดำเนินการ</button>
+    <button class="filter-btn" onclick="filterWeeks('upcoming',this)">🔘 ยังไม่เริ่ม</button>
+    <button class="filter-btn" onclick="filterWeeks('has-photos',this)">📷 มีรูปภาพ</button>
+  </div>
+
+  <div class="week-grid" id="week-grid"></div>
+</div>
+
+<div class="modal fade" id="weekModal" tabindex="-1" role="dialog">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="weekModalLabel">รายละเอียดสัปดาห์</h5>
+        <button type="button" class="close" data-dismiss="modal" style="color:var(--text-muted);"><span>&times;</span></button>
+      </div>
+      <div class="modal-body" id="weekModalBody"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn-close-modal" data-dismiss="modal">ปิด</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="photo-file-input" accept="image/*" multiple style="display:none;" onchange="handlePhotoUpload(event)">
+
+<footer>
+  <div class="container">
+    <p>Copyright © 2026 นาย ฐปณวัฒน์ แตกช่อ · บันทึกการฝึกงานสถานประกอบการ</p>
+  </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ===== TIME =====
+function updateThailandTime() {
+  const opts = { timeZone:'Asia/Bangkok', hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:false };
+  document.getElementById('thailand-time').value = new Date().toLocaleTimeString('en-US', opts);
+}
+updateThailandTime();
+setInterval(updateThailandTime, 1000);
+
+// ===== THEME =====
+function switchTheme(color, glow, gradient, el) {
+  document.documentElement.style.setProperty('--primary-color', color);
+  document.documentElement.style.setProperty('--primary-glow', glow);
+  document.documentElement.style.setProperty('--border-line', glow.replace('0.35','0.15'));
+  document.querySelectorAll('.theme-dot').forEach(d => d.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// ===== BG CANVAS =====
+const canvas = document.getElementById('bg-canvas');
+const ctx = canvas.getContext('2d');
+let W, H;
+function resizeCanvas() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+const particles = Array.from({length:40}, () => ({
+  x:Math.random()*window.innerWidth, y:Math.random()*window.innerHeight,
+  size:Math.random()*1.2+0.4, speed:Math.random()*0.25+0.1, opacity:Math.random()*0.4+0.2,
+  reset(init){ this.x=Math.random()*W; this.y=init?Math.random()*H:H+10; this.size=Math.random()*1.2+0.4; this.speed=Math.random()*0.25+0.1; this.opacity=Math.random()*0.4+0.2; }
+}));
+(function loop() {
+  ctx.clearRect(0,0,W,H);
+  const c = getComputedStyle(document.documentElement).getPropertyValue('--primary-color').trim();
+  particles.forEach(p => {
+    p.y -= p.speed; if(p.y < -10) p.reset(false);
+    ctx.save(); ctx.globalAlpha=p.opacity; ctx.beginPath(); ctx.arc(p.x,p.y,p.size,0,Math.PI*2);
+    ctx.fillStyle=c; ctx.fill(); ctx.restore();
+  });
+  requestAnimationFrame(loop);
+})();
+
+// ===== WEEK DATA (COMPLETE 1-18) =====
+const weeks = [
+  { week:1, status:'done', dateRange:'6–10 ม.ค. 2568', topic:'ปฐมนิเทศและรู้จักองค์กร', desc:'ทำความคุ้นเคยกับสถานที่ฝึกงาน โครงสร้างองค์กร กฎระเบียบ และบุคลากรที่เกี่ยวข้อง', tags:['Orientation','Organization','Policy'], hours:40, activities:['รับฟังการแนะนำองค์กรและโครงสร้างหน่วยงาน','ศึกษากฎระเบียบและข้อบังคับของสถานประกอบการ','ทำความรู้จักกับพี่เลี้ยงและเพื่อนร่วมงาน','ทัวร์พื้นที่ทำงานและสิ่งอำนวยความสะดวก','รับอุปกรณ์และเครื่องมือที่จำเป็น'], learned:'เข้าใจโครงสร้างองค์กร วัฒนธรรมองค์กร และแนวทางการทำงานร่วมกัน', photos:[] },
+  { week:2, status:'done', dateRange:'13–17 ม.ค. 2568', topic:'ศึกษาระบบงานและเครื่องมือที่ใช้', desc:'เรียนรู้ Software และ Tools ที่ใช้ในองค์กร รวมถึงระบบฐานข้อมูลเบื้องต้น', tags:['Software','Tools','Database'], hours:40, activities:['ศึกษาซอฟต์แวร์จัดการงานภายในองค์กร','เรียนรู้การใช้ระบบ ERP ภายในขององค์กร','ฝึกใช้เครื่องมือจัดการฐานข้อมูลเบื้องต้น','อ่านเอกสารคู่มือการใช้งานระบบ','ทดสอบ Login และการตั้งค่าบัญชีผู้ใช้'], learned:'เข้าใจการใช้เครื่องมือและซอฟต์แวร์ที่ใช้ในสถานประกอบการจริง', photos:[] },
+  { week:3, status:'done', dateRange:'20–24 ม.ค. 2568', topic:'งาน IT Support เบื้องต้น', desc:'ฝึกปฏิบัติงานด้าน IT Support แก้ปัญหาคอมพิวเตอร์และอุปกรณ์ต่อพ่วงเบื้องต้น', tags:['IT Support','Hardware','Troubleshoot'], hours:40, activities:['แก้ปัญหาการเชื่อมต่อเครือข่าย (Network)','ติดตั้งโปรแกรมบนคอมพิวเตอร์ผู้ใช้งาน','ตรวจสอบและซ่อมแซมอุปกรณ์ต่อพ่วง','บันทึกปัญหาและการแก้ไขในระบบ Ticket','ให้ความช่วยเหลือผู้ใช้งานภายในองค์กร'], learned:'ฝึกทักษะ IT Support จริง การสื่อสารกับผู้ใช้งาน และการแก้ปัญหาเฉพาะหน้า', photos:[] },
+  { week:4, status:'done', dateRange:'27–31 ม.ค. 2568', topic:'การจัดการระบบเครือข่าย', desc:'ศึกษาและช่วยจัดการระบบ Network ภายในองค์กร เรียนรู้การตั้งค่า Router และ Switch', tags:['Network','Router','Switch','LAN'], hours:40, activities:['เรียนรู้โครงสร้าง Network ขององค์กร','ช่วยตั้งค่า Router และ Switch เบื้องต้น','ทดสอบสาย LAN และอุปกรณ์ Network','บำรุงรักษาและตรวจสอบสัญญาณ Wi-Fi','ศึกษา IP Address และ Subnet Mask'], learned:'เข้าใจโครงสร้าง Network ในองค์กรจริง และทักษะการจัดการอุปกรณ์เครือข่าย', photos:[] },
+  { week:5, status:'done', dateRange:'3–7 ก.พ. 2568', topic:'พัฒนาเว็บไซต์ Frontend', desc:'ฝึกพัฒนา Frontend ด้วย HTML, CSS, Bootstrap ปรับปรุงหน้าเว็บขององค์กร', tags:['HTML','CSS','Bootstrap','Frontend'], hours:40, activities:['ศึกษาโครงสร้างเว็บไซต์เดิมขององค์กร','แก้ไขและปรับปรุง UI หน้าเว็บ','ใช้ Bootstrap จัดวาง Layout ให้ Responsive','ทดสอบการแสดงผลบน Browser หลากหลาย','รายงานผลการปรับปรุงให้พี่เลี้ยง'], learned:'เพิ่มทักษะ Frontend Development และการทำงานกับ Codebase จริง', photos:[] },
+  { week:6, status:'done', dateRange:'10–14 ก.พ. 2568', topic:'JavaScript และ Dynamic Content', desc:'เรียนรู้การใช้ JavaScript ในการทำให้เว็บไซต์มีการโต้ตอบ และดึงข้อมูลแบบ Dynamic', tags:['JavaScript','jQuery','AJAX','DOM'], hours:40, activities:['เพิ่มฟีเจอร์ Interactive ด้วย JavaScript','ใช้ jQuery จัดการ DOM Events','ดึงข้อมูลจาก API ด้วย AJAX','สร้างฟอร์มที่ตรวจสอบข้อมูลก่อนส่ง','Debug โค้ดด้วย Browser DevTools'], learned:'เข้าใจ JavaScript ในบริบทการทำงานจริงและการใช้ AJAX เชื่อมต่อ Backend', photos:[] },
+  { week:7, status:'done', dateRange:'17–21 ก.พ. 2568', topic:'ฐานข้อมูล MySQL', desc:'ฝึกออกแบบและจัดการฐานข้อมูลด้วย MySQL เขียน Query ดึงข้อมูลตามความต้องการ', tags:['MySQL','SQL','Database','Query'], hours:40, activities:['ออกแบบ ERD สำหรับระบบงานที่รับผิดชอบ','สร้าง Table และ Relationship ใน MySQL','เขียน SELECT, INSERT, UPDATE, DELETE','ฝึก JOIN หลายตารางเพื่อดึงข้อมูลซับซ้อน','Backup และ Restore ฐานข้อมูล'], learned:'มีทักษะเขียน SQL Query และออกแบบฐานข้อมูลเชิงสัมพันธ์', photos:[] },
+  { week:8, status:'done', dateRange:'24–28 ก.พ. 2568', topic:'PHP Backend Development', desc:'เรียนรู้การพัฒนา Backend ด้วย PHP เชื่อมต่อกับ MySQL สร้างระบบ CRUD พื้นฐาน', tags:['PHP','Backend','CRUD','PDO'], hours:40, activities:['เรียนรู้โครงสร้าง PHP และ Syntax พื้นฐาน','เชื่อมต่อ PHP กับ MySQL ด้วย PDO','พัฒนาระบบเพิ่ม/ลบ/แก้ไข/ค้นหาข้อมูล','สร้าง Session และ Authentication เบื้องต้น','ทดสอบระบบกับข้อมูลจริง'], learned:'สามารถพัฒนา Web Application แบบ Full-Stack เบื้องต้นได้', photos:[] },
+  { week:9, status:'done', dateRange:'3–7 มี.ค. 2568', topic:'ระบบจัดการผู้ใช้งาน (User Management)', desc:'พัฒนาระบบล็อกอิน สมัครสมาชิก และจัดการสิทธิ์ผู้ใช้ภายในระบบ', tags:['Authentication','Authorization','Security','Session'], hours:40, activities:['สร้างระบบสมัครสมาชิกและเข้าสู่ระบบ','จัดการ Role และ Permission ผู้ใช้งาน','เข้ารหัสรหัสผ่านด้วย Password Hashing','ป้องกัน SQL Injection และ XSS','ทดสอบความปลอดภัยของระบบ'], learned:'เข้าใจแนวทาง Security ในการพัฒนาระบบและการจัดการสิทธิ์ผู้ใช้', photos:[] },
+  { week:10, status:'done', dateRange:'10–14 มี.ค. 2568', topic:'UI/UX Design และ Figma', desc:'ฝึกออกแบบ Interface ด้วย Figma วิเคราะห์ User Journey และ Wireframe', tags:['Figma','UI/UX','Wireframe','Prototype'], hours:40, activities:['ออกแบบ Wireframe สำหรับระบบใหม่','สร้าง Mockup ด้วย Figma','วิเคราะห์ User Flow และ User Journey','นำเสนอ Design ให้ทีมและรับ Feedback','ปรับปรุง Design ตาม Feedback ที่ได้รับ'], learned:'ได้ทักษะ UI/UX Design และกระบวนการออกแบบที่เน้นผู้ใช้เป็นศูนย์กลาง', photos:[] },
+  { week:11, status:'done', dateRange:'17–21 มี.ค. 2568', topic:'การนำ Design ไปพัฒนาจริง', desc:'แปลง Design จาก Figma ให้กลายเป็นโค้ดจริง พัฒนา Component ต่างๆ', tags:['HTML','CSS','Component','Responsive'], hours:40, activities:['แปลง Figma Design เป็น HTML/CSS','พัฒนา Reusable Component','ทำ Responsive Design สำหรับ Mobile','ตรวจสอบความถูกต้องกับ Design ต้นฉบับ','ทดสอบบนอุปกรณ์ต่างๆ'], learned:'เชื่อมโยง Design กับ Development ได้อย่างมีประสิทธิภาพ', photos:[] },
+  { week:12, status:'done', dateRange:'24–28 มี.ค. 2568', topic:'ระบบรายงานและ Dashboard', desc:'พัฒนาหน้า Dashboard สรุปข้อมูลและรายงานสถิติด้วยกราฟและตาราง', tags:['Chart.js','Dashboard','Report','Statistics'], hours:40, activities:['ออกแบบ Dashboard Layout','ใช้ Chart.js สร้างกราฟแสดงข้อมูล','ดึงข้อมูลสถิติจากฐานข้อมูลมาแสดงผล','พัฒนาระบบ Export รายงานเป็น PDF และ Excel'], learned:'เข้าใจการแสดงผลข้อมูลเชิงสถิติและการทำ Report', photos:[] },
+  { week:13, status:'inprogress', dateRange:'31 มี.ค. – 4 เม.ย. 2568', topic:'การทดสอบระบบ (System Testing)', desc:'ทำการทดสอบความถูกต้องของระบบ ค้นหาบั๊ก และเขียนเอกสาร Test Case', tags:['Testing','QA','BugFix','Testcase'], hours:40, activities:['เขียน Test Case และ Test Scenario','ทำ Manual Testing ตรวจสอบทุกฟังก์ชัน','บันทึกรายการ Bug ลงระบบ Tracking','แก้ไขโค้ดในส่วนที่ทำงานผิดพลาด','ทดสอบร่วมกับผู้ใช้งานจริง (UAT)'], learned:'เข้าใจกระบวนการควบคุมคุณภาพซอฟต์แวร์และความสำคัญของการทดสอบระบบ', photos:[] },
+  { week:14, status:'upcoming', dateRange:'7–11 เม.ย. 2568', topic:'การ Deploy ระบบและการจัดการ Server', desc:'ศึกษาแนวทางการนำระบบขึ้น Production Server และติดตั้ง Web Server เบื้องต้น', tags:['Deployment','Server','Linux','Git'], hours:40, activities:['ศึกษาการตั้งค่า Linux Server และ Web Server เบื้องต้น','ทดลองใช้งาน Git ในการควบคุมเวอร์ชันซอร์สโค้ด','เรียนรู้คำสั่งคอมมานด์ไลน์และการใช้ SSH เข้าเซิร์ฟเวอร์','ตั้งค่า Virtual Host บน Apache/Nginx','ทดลองย้ายไฟล์ระบบขึ้นสภาพแวดล้อมจริง'], learned:'เข้าใจกระบวนการ Deploy ซอฟต์แวร์และการจัดการ Server เบื้องต้นสำหรับโปรเจกต์งานจริง', photos:[] },
+  { week:15, status:'upcoming', dateRange:'21–25 เม.ย. 2568', topic:'ระบบความปลอดภัยและ SSL Certification', desc:'ศึกษาเทคนิคการเพิ่มความปลอดภัยให้เว็บบอร์ดและแอปพลิเคชันรวมถึงการทำ HTTPS', tags:['Security','SSL','HTTPS','Encryption'], hours:40, activities:['ติดตั้ง SSL Certificate ให้กับเซิร์ฟเวอร์จำลอง','ศึกษาแนวทางการทำ Data Encryption เบื้องต้น','เรียนรู้วิธีป้องกันการโจมตีเว็บแบบพื้นฐาน','ตรวจสอบสิทธิ์การเข้าถึงไฟล์และโฟลเดอร์บนลินุกซ์เซิร์ฟเวอร์'], learned:'ตระหนักถึงความปลอดภัยทางเทคโนโลยีและวิธีการป้องกันช่องโหว่พื้นฐาน', photos:[] },
+  { week:16, status:'upcoming', dateRange:'28 เม.ย. – 2 พ.ค. 2568', topic:'การทำ Backup และกู้คืนข้อมูลระบบ', desc:'เรียนรู้วิธีการเขียนสคริปต์สำรองข้อมูลอัตโนมัติและการกู้คืนข้อมูลยามฉุกเฉิน', tags:['Backup','Recovery','Crontab','Database'], hours:40, activities:['ศึกษาเครื่องมือสร้าง Automation Backup','เขียนสคริปต์ Shell เบื้องต้นสำหรับดัมพ์ข้อมูล MySQL','ตั้งค่าช่วงเวลาการสำรองข้อมูลอัตโนมัติด้วย Crontab','ทดสอบการกู้คืนข้อมูลจากไฟล์ Backup เพื่อตรวจสอบความสมบูรณ์'], learned:'เข้าใจหลักการรักษาความต่อเนื่องของธุรกิจและการจัดการความเสี่ยงด้านข้อมูลเสียหาย', photos:[] },
+  { week:17, status:'upcoming', dateRange:'5–9 พ.ค. 2568', topic:'การจัดทำคู่มือและเอกสารส่งมอบงาน', desc:'รวบรวมฟังก์ชันการทำงานเขียนเอกสารประกอบโปรแกรมและคู่มือสำหรับผู้ใช้งาน', tags:['Documentation','User Manual','System Architecture'], hours:40, activities:['เขียนเอกสารสรุปความสัมพันธ์ของฐานข้อมูล (Data Dictionary)','จัดทำคู่มือแนะนำขั้นตอนการใช้งานสำหรับ User','เขียนคู่มือวิธีติดตั้งและโครงสร้างโค้ดสำหรับแอดมิน'], learned:'ฝึกทักษะการเรียบเรียงข้อมูลเชิงเทคนิคให้เข้าใจง่ายขึ้นเพื่อประโยชน์ในการส่งมอบงาน', photos:[] },
+  { week:18, status:'upcoming', dateRange:'12–16 พ.ค. 2568', topic:'ประเมินผลการทำงานและปิดโครงการฝึกงาน', desc:'นำเสนอผลงานสรุปทั้งหมดแก่พี่เลี้ยงและผู้บริหารสถานประกอบการ พร้อมทำแบบประเมิน', tags:['Presentation','Evaluation','WrapUp'], hours:40, activities:['จัดเตรียมสไลด์นำเสนอผลลัพธ์การฝึกงาน 18 สัปดาห์','รายงานสิ่งที่ได้เรียนรู้และปัญหาที่พบแก่คณะกรรมการองค์กร','ทำความสะอาดส่งคืนอุปกรณ์ส่วนกลาง คีย์การ์ด และเอกสารลงเวลา','รับข้อเสนอแนะและแบบประเมินผลฝึกงาน'], learned:'พัฒนาทักษะการพูดนำเสนอแบบมืออาชีพ ได้รับฟีดแบ็กจริงเพื่อนำไปต่อยอดอนาคต', photos:[] }
+];
+
+let currentFilter = 'all';
+let searchQuery = '';
+let activeUploadWeek = null;
+
+// ===== RENDER & CORE FUNCTIONALITY =====
+function updateStats() {
+  const doneCount = weeks.filter(w => w.status === 'done').length;
+  document.getElementById('done-count').textContent = doneCount;
+  
+  const totalPhotos = weeks.reduce((acc, w) => acc + (w.photos ? w.photos.length : 0), 0);
+  document.getElementById('photo-total').textContent = totalPhotos;
+  
+  const pct = Math.round((doneCount / weeks.length) * 100);
+  document.getElementById('progress-pct').textContent = pct + '%';
+  document.getElementById('main-progress').style.width = pct + '%';
+}
+
+function renderWeeks() {
+  const grid = document.getElementById('week-grid');
+  grid.innerHTML = '';
+  
+  const filtered = weeks.filter(w => {
+    // Filter status
+    if (currentFilter === 'done' && w.status !== 'done') return false;
+    if (currentFilter === 'inprogress' && w.status !== 'inprogress') return false;
+    if (currentFilter === 'upcoming' && w.status !== 'upcoming') return false;
+    if (currentFilter === 'has-photos' && (!w.photos || w.photos.length === 0)) return false;
+    
+    // Search query
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      const matchTopic = w.topic.toLowerCase().includes(q);
+      const matchDesc = w.desc.toLowerCase().includes(q);
+      const matchTags = w.tags.some(t => t.toLowerCase().includes(q));
+      if (!matchTopic && !matchDesc && !matchTags) return false;
+    }
+    return true;
+  });
+
+  if (filtered.length === 0) {
+    grid.innerHTML = `<div class="w-100 text-center text-muted py-5" style="grid-column: 1/-1;">ไม่พบข้อมูลบันทึกสัปดาห์ที่ค้นหา</div>`;
+    return;
+  }
+
+  filtered.forEach(w => {
+    let statusBadgeHtml = '';
+    if(w.status === 'done') statusBadgeHtml = '<span class="week-status-badge badge-done">✅ เสร็จแล้ว</span>';
+    else if(w.status === 'inprogress') statusBadgeHtml = '<span class="week-status-badge badge-inprogress">🔵 กำลังทำ</span>';
+    else statusBadgeHtml = '<span class="week-status-badge badge-upcoming">🔘 ยังไม่เริ่ม</span>';
+
+    let photoBlock = '';
+    if(w.photos && w.photos.length > 0) {
+      photoBlock = `<img src="${w.photos[0]}" alt="Week ${w.week} Main Photo">
+                    <span class="photo-count-badge">📷 ${w.photos.length} รูป</span>`;
+    } else {
+      photoBlock = `<div class="week-photo-placeholder">
+                      <div class="ph-icon"><i class="bi bi-image"></i></div>
+                      <span>ไม่มีรูปภาพกิจกรรม</span>
+                    </div>`;
+    }
+
+    let tagsHtml = w.tags.map(t => `<span class="week-tag">#${t}</span>`).join('');
+
+    const card = document.createElement('div');
+    card.className = 'week-card';
+    card.innerHTML = `
+      <div class="week-photo-wrap" onclick="viewWeekDetails(${w.week})">
+        ${photoBlock}
+      </div>
+      <div class="week-card-header">
+        <span class="week-number">WEEK ${w.week}</span>
+        <span class="week-date-range">${w.dateRange}</span>
+      </div>
+      <div class="week-card-body">
+        <div class="week-topic-title">${w.topic}</div>
+        <div class="week-desc">${w.desc}</div>
+        <div class="week-tags">${tagsHtml}</div>
+      </div>
+      <div class="week-card-footer">
+        <span class="week-hours">${w.hours} ชม.</span>
+        <div class="week-footer-btns">
+          <button class="week-expand-btn" onclick="viewWeekDetails(${w.week})">ดูดีเทล</button>
+          <button class="week-upload-btn" onclick="triggerUpload(${w.week})">เพิ่มรูป</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function filterWeeks(type, btn) {
+  currentFilter = type;
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderWeeks();
+}
+
+function searchWeeks(val) {
+  searchQuery = val;
+  renderWeeks();
+}
+
+// ===== PHOTO UPLOAD SYSTEM =====
+function triggerUpload(weekNum) {
+  activeUploadWeek = weekNum;
+  document.getElementById('photo-file-input').click();
+}
+
+function handlePhotoUpload(event) {
+  const files = event.target.files;
+  if(!files || files.length === 0 || activeUploadWeek === null) return;
+
+  const targetWeek = weeks.find(w => w.week === activeUploadWeek);
+  if(targetWeek) {
+    for(let i=0; i<files.length; i++) {
+      const url = URL.createObjectURL(files[i]);
+      targetWeek.photos.push(url);
+    }
+    updateStats();
+    renderWeeks();
+    // ถ้าโมดอลเปิดอยู่ให้เรนเดอร์เนื้อหาโมดอลใหม่ด้วย
+    if ($('#weekModal').is(':visible')) {
+      viewWeekDetails(activeUploadWeek);
+    }
+  }
+  event.target.value = ''; // รีเซ็ตอินพุตไฟล์
+}
+
+function deletePhoto(weekNum, photoIdx, event) {
+  if(event) event.stopPropagation();
+  const targetWeek = weeks.find(w => w.week === weekNum);
+  if(targetWeek && targetWeek.photos) {
+    targetWeek.photos.splice(photoIdx, 1);
+    updateStats();
+    renderWeeks();
+    viewWeekDetails(weekNum);
+  }
+}
+
+// ===== MODAL VIEWER =====
+function viewWeekDetails(weekNum) {
+  const w = weeks.find(item => item.week === weekNum);
+  if(!w) return;
+
+  document.getElementById('weekModalLabel').textContent = `บันทึกการฝึกงานสัปดาห์ที่ ${w.week}`;
+  
+  let activitiesLi = w.activities.map(act => `<li>${act}</li>`).join('');
+  let galleryHtml = '';
+
+  if(w.photos && w.photos.length > 0) {
+    let thumbs = w.photos.map((src, index) => `
+      <div class="modal-thumb ${index===0?'active':''}" onclick="changeModalMainPhoto('${src}', this)">
+        <img src="${src}" alt="thumb">
+        <button class="photo-delete-btn" onclick="deletePhoto(${w.week}, ${index}, event)">&times;</button>
+      </div>
+    `).join('');
+
+    galleryHtml = `
+      <h6>📷 แฟ้มภาพกิจกรรม</h6>
+      <div class="modal-gallery">
+        <div class="modal-gallery-main" id="modal-main-view">
+          <img src="${w.photos[0]}" id="modal-main-img" alt="Main Action Preview">
+        </div>
+        <div class="modal-gallery-thumbs">
+          ${thumbs}
+          <div class="modal-thumb-add" onclick="triggerUpload(${w.week})">+</div>
+        </div>
+      </div>
+    `;
+  } else {
+    galleryHtml = `
+      <h6>📷 แฟ้มภาพกิจกรรม</h6>
+      <div class="modal-no-photos border border-secondary rounded p-4 text-center">
+        <div class="big-icon text-muted mb-2"><i class="bi bi-camera" style="font-size:2rem;"></i></div>
+        <p class="mb-2 text-muted">ยังไม่มีการอัปโหลดภาพสำหรับสัปดาห์นี้</p>
+        <button class="btn btn-sm btn-outline-warning" style="border-radius:20px; color:var(--primary-color); border-color:var(--primary-color)" onclick="triggerUpload(${w.week})">อัปโหลดรูปภาพที่นี่</button>
+      </div>
+    `;
+  }
+
+  const body = document.getElementById('weekModalBody');
+  body.innerHTML = `
+    <table class="detail-table mb-4">
+      <tr>
+        <td>ช่วงวันที่ฝึก</td>
+        <td><strong>${w.dateRange}</strong></td>
+      </tr>
+      <tr>
+        <td>หัวข้อหลัก</td>
+        <td><span style="color:var(--primary-color); font-weight:700;">${w.topic}</span></td>
+      </tr>
+      <tr>
+        <td>ชั่วโมงฝึกงาน</td>
+        <td>${w.hours} ชั่วโมง (เต็ม 40 ชม./สัปดาห์)</td>
+      </tr>
+    </table>
+
+    <h6>📋 รายละเอียดการปฏิบัติงานประจำวัน</h6>
+    <ul class="activity-list mb-4">
+      ${activitiesLi}
+    </ul>
+
+    <h6>💡 ความรู้และทักษะที่ได้รับ (Learning Outcome)</h6>
+    <p class="text-white bg-dark p-3 rounded border border-secondary" style="font-size:13px; line-height:1.7;">
+      ${w.learned}
+    </p>
+
+    ${galleryHtml}
+  `;
+
+  $('#weekModal').modal('show');
+}
+
+function changeModalMainPhoto(src, thumbEl) {
+  document.getElementById('modal-main-img').src = src;
+  document.querySelectorAll('.modal-thumb').forEach(t => t.classList.remove('active'));
+  thumbEl.classList.add('active');
+}
+
+// ===== INITIALIZE =====
+window.onload = function() {
+  updateStats();
+  renderWeeks();
+};
+</script>
+</body>
+</html>
