@@ -64,7 +64,6 @@
       padding: 12px 35px;
       z-index: 1000;
       transition: all 0.3s ease;
-      /* เพิ่มประสิทธิภาพการ์ดจอให้แถบเมนู */
       will-change: transform;
       transform: translateX(-50%) translateZ(0);
     }
@@ -187,10 +186,9 @@
       display: flex;
       justify-content: center;
       align-items: center;
-      background-color: #000; /* ใส่สีดำสแตนด์บายระหว่างวิดีโอโหลด */
+      background-color: #000;
     }
 
-    /* ปรับปรุงตรงนี้เพื่อให้วิดีโอลื่นไหลขึ้นโดยใช้ Hardware Acceleration */
     .bg-video {
       position: absolute;
       top: 0;
@@ -200,8 +198,6 @@
       object-fit: cover;
       z-index: 1;
       pointer-events: none;
-      
-      /* บังคับให้เบราว์เซอร์ใช้การ์ดจอ (GPU) ในการเร่งความเร็วการเล่นวิดีโอ */
       will-change: transform;
       transform: translate3d(0, 0, 0);
       backface-visibility: hidden;
@@ -479,9 +475,9 @@
             ข้อมูลทั่วไป
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink1">
-            <a class="dropdown-item" href="/d:\ฐปณวัฒน์\โค้คเว็บ--นายฐปณวัฒน์\thapanawat_portfolio.html">ประวัติส่วนตัวอย่างละเอียด</a>
-            <a class="dropdown-item" href="/d:\ฐปณวัฒน์\โค้คเว็บ--นายฐปณวัฒน์\education.html">ข้อมูลกลุ่มเรียนและการศึกษา</a>
-            <a class="dropdown-item" href="/d:\ฐปณวัฒน์\โค้คเว็บ--นายฐปณวัฒน์\project.html">ผลงาน / เทคโนโลยี</a>
+            <a class="dropdown-item" href="thapanawat_portfolio.html">ประวัติส่วนตัวอย่างละเอียด</a>
+            <a class="dropdown-item" href="education.html">ข้อมูลกลุ่มเรียนและการศึกษา</a>
+            <a class="dropdown-item" href="project.html">ผลงาน / เทคโนโลยี</a>
           </div>
         </li>
         
@@ -490,7 +486,7 @@
             ฝึกงานสถานประกอบการ
           </a>
           <div class="dropdown-menu" aria-labelledby="navbarDropdownMenuLink2">
-            <a class="dropdown-item" href="d:\ฐปณวัฒน์\โค้คเว็บ--นายฐปณวัฒน์\Weekly_work_schedule.html">ตารางงานประจำสัปดาห์</a>
+            <a class="dropdown-item" href="Weekly_work_schedule.html">ตารางงานประจำสัปดาห์</a>
           </div>
         </li>
 
@@ -587,19 +583,19 @@
     
     <div class="row mt-5">
       <div class="col-md-4 mb-3">
-        <a class="circle-link-box d-flex align-items-center" href="/thapanawat_portfolio">
+        <a class="circle-link-box d-flex align-items-center" href="thapanawat_portfolio.html">
           <img class="rounded-circle mr-3" alt="Icon 1" src="1.png">
           <h4>ประวัติส่วนตัว</h4>
         </a>
       </div>
       <div class="col-md-4 mb-3">
-        <a class="circle-link-box d-flex align-items-center" href="/education">
+        <a class="circle-link-box d-flex align-items-center" href="education.html">
           <img class="rounded-circle mr-3" alt="Icon 2" src="2.png">
           <h4>ข้อมูลการศึกษา</h4>
         </a>
       </div>
       <div class="col-md-4 mb-3">
-        <a class="circle-link-box d-flex align-items-center" href="/project">
+        <a class="circle-link-box d-flex align-items-center" href="project.html">
           <img class="rounded-circle mr-3" alt="Icon 3" src="3.png">
           <h4>ผลงาน / เทคโนโลยี</h4>
         </a>
@@ -721,7 +717,7 @@
   updateThailandTime();
   setInterval(updateThailandTime, 1000);
 
-  // ระบบฉากหลังแบบ Canvas อนุภาคลอยตัว (ลดจำนวนอนุภาคลงเหลือ 40 เพื่อความลื่นไหล)
+  // ระบบฉากหลังแบบ Canvas อนุภาคลอยตัว
   const canvas = document.getElementById('bg-canvas');
   const ctx = canvas.getContext('2d');
   let W, H, particles = [];
@@ -757,7 +753,6 @@
     }
   }
 
-  // ลดจำนวนลงเหลือ 40 ชิ้น เพื่อแก้ปัญหาแย่งพลังการ์ดจอกับวิดีโอ
   for (let i = 0; i < 40; i++) particles.push(new FloatingParticle());
 
   function renderLoop() {
